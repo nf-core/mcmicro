@@ -1,0 +1,81 @@
+{
+    "macsima_staging - roi with two cycles - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "well-rack-roi-exp.ome.tif:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "well-rack-roi-exp.ome.tif:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_markers.csv:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "images": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "well-rack-roi-exp.ome.tif:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "well-rack-roi-exp.ome.tif:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "markersheet": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_markers.csv:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-03T08:09:11.418268212",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "macsima_staging - roi with two cycles": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    [
+                        "cycle-001-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                        "cycle-001-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                        "cycle-002-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                        "cycle-002-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff"
+                    ]
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test_markers.csv:md5,8b38e2b5eac27f421c30517c2264cb1e"
+                ]
+            ]
+        ],
+        "timestamp": "2026-11-04T21:31:15.610355387",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

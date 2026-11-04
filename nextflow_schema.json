@@ -10,7 +10,7 @@
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["outdir", "marker_sheet"],
+            "required": ["outdir"],
             "properties": {
                 "input_sample": {
                     "type": "string",
@@ -33,6 +33,17 @@
                     "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row. See [usage docs](https://nf-co.re/mcmicro/usage#samplesheet-input).",
                     "fa_icon": "fas fa-file-csv",
                     "schema": "/assets/schema_input_cycle.json"
+                },
+                "input_macsima": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "description": "Path to comma-separated file containing one MACSima ROI folder per sample.",
+                    "help_text": "Each ROI folder contains one sub-folder per cycle (e.g. `8_Cycle1`). The data is staged with macsima2mc and the markersheet is generated from it, so `--marker_sheet` must not be given. It has to be a comma-separated file with the columns `sample` and `raw_images_ROI`, and a header row.",
+                    "fa_icon": "fas fa-file-csv",
+                    "schema": "/assets/schema_input_macsima.json"
                 },
                 "outdir": {
                     "type": "string",
