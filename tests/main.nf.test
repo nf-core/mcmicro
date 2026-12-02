@@ -23,13 +23,14 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                        ],
+                        [ [id:"TEST1"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -74,13 +75,14 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                        ],
+                        [ [id:"TEST1"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -126,13 +128,14 @@ nextflow_workflow {
                             "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/imaging/ome-tiff/cycif-tonsil-ffp.ome.tif",
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                        ],
+                        [ [id:"TEST1"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -187,21 +190,22 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
+                        [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
+                        [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
+                        [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
+                        [channel_number: 9, cycle_number: 3, marker_name: 'DNA_8'],
+                        [channel_number: 10, cycle_number: 3, marker_name: 'ELANE8'],
+                        [channel_number: 11, cycle_number: 3, marker_name: 'CD578'],
+                        [channel_number: 12, cycle_number: 3, marker_name: 'CD458'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                            [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
-                            [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
-                            [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
-                            [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
-                            [channel_number: 9, cycle_number: 3, marker_name: 'DNA_8'],
-                            [channel_number: 10, cycle_number: 3, marker_name: 'ELANE8'],
-                            [channel_number: 11, cycle_number: 3, marker_name: 'CD578'],
-                            [channel_number: 12, cycle_number: 3, marker_name: 'CD458'],
-                        ],
+                        [ [id:"cycif-tonsil"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -262,17 +266,19 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
+                        [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
+                        [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
+                        [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                            [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
-                            [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
-                            [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
-                            [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
-                        ],
+                        [ [id:"cycif-tonsil"], markers ],
+                        [ [id:"cycif-tonsil2"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -337,17 +343,19 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
+                        [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
+                        [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
+                        [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                            [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
-                            [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
-                            [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
-                            [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
-                        ],
+                        [ [id:"cycif-tonsil"], markers ],
+                        [ [id:"cycif-tonsil2"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -415,21 +423,22 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
+                        [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
+                        [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
+                        [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
+                        [channel_number: 9, cycle_number: 3, marker_name: 'DNA_8'],
+                        [channel_number: 10, cycle_number: 3, marker_name: 'ELANE8'],
+                        [channel_number: 11, cycle_number: 3, marker_name: 'CD578'],
+                        [channel_number: 12, cycle_number: 3, marker_name: 'CD458'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                            [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
-                            [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
-                            [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
-                            [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
-                            [channel_number: 9, cycle_number: 3, marker_name: 'DNA_8'],
-                            [channel_number: 10, cycle_number: 3, marker_name: 'ELANE8'],
-                            [channel_number: 11, cycle_number: 3, marker_name: 'CD578'],
-                            [channel_number: 12, cycle_number: 3, marker_name: 'CD458'],
-                        ],
+                        [ [id:"cycif-tonsil"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -497,17 +506,19 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
+                        [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
+                        [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
+                        [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                            [channel_number: 5, cycle_number: 2, marker_name: 'DNA_7'],
-                            [channel_number: 6, cycle_number: 2, marker_name: 'ELANE7'],
-                            [channel_number: 7, cycle_number: 2, marker_name: 'CD577'],
-                            [channel_number: 8, cycle_number: 2, marker_name: 'CD457'],
-                        ],
+                        [ [id:"cycif-tonsil"], markers ],
+                        [ [id:"cycif-tonsil2"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -562,13 +573,14 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'ELANE'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD57'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45'],
-                        ],
+                        [ [id:"TEST1"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -613,10 +625,11 @@ nextflow_workflow {
                             [],
                         ],
                     )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
+                    ]
                     input[1] = Channel.of(
-                        [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA_6'],
-                        ],
+                        [ [id:"TEST1"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -664,18 +677,32 @@ nextflow_workflow {
                             [],
                             [],
                         ],
-                    )
-                    input[1] = Channel.of(
                         [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase', exposure: 100],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD3', exposure: 100, background: 'Na/K ATPase'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
-                            [channel_number: 5, cycle_number: 2, marker_name: 'DNA 2', remove: true],
-                            [channel_number: 6, cycle_number: 2, marker_name: 'Antigen Ki67'],
-                            [channel_number: 7, cycle_number: 2, marker_name: 'Pan-cytokeratin'],
-                            [channel_number: 8, cycle_number: 2, marker_name: 'Aortic smooth muscle actin']
+                            [id:"TEST2", cycle_number:1],
+                            "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/imaging/ome-tiff/cycif-tonsil-cycle2.ome.tif",
+                            [],
+                            [],
                         ],
+                        [
+                            [id:"TEST2", cycle_number:2],
+                            "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/imaging/ome-tiff/cycif-tonsil-cycle3.ome.tif",
+                            [],
+                            [],
+                        ],
+                    )
+                    def markers = [
+                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
+                        [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase', exposure: 100],
+                        [channel_number: 3, cycle_number: 1, marker_name: 'CD3', exposure: 100, background: 'Na/K ATPase'],
+                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
+                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA 2', remove: true],
+                        [channel_number: 6, cycle_number: 2, marker_name: 'Antigen Ki67'],
+                        [channel_number: 7, cycle_number: 2, marker_name: 'Pan-cytokeratin'],
+                        [channel_number: 8, cycle_number: 2, marker_name: 'Aortic smooth muscle actin']
+                    ]
+                    input[1] = Channel.of(
+                        [ [id:"TEST1"], markers ],
+                        [ [id:"TEST2"], markers ],
                     )
                     input[2] = ''
                     input[3] = ''
@@ -690,14 +717,84 @@ nextflow_workflow {
                     {
                         assert snapshot (
                             path("$outputDir/registration/ashlar/TEST1.ome.tif"),
+                            path("$outputDir/registration/ashlar/TEST2.ome.tif"),
                             ImageUtils.getImageMetadata("$outputDir/backsub/TEST1_backsub.ome.tif"),
+                            ImageUtils.getImageMetadata("$outputDir/backsub/TEST2_backsub.ome.tif"),
                             ImageUtils.getImageMetadata("$outputDir/segmentation/mccellpose/TEST1_mask.ome.tif"),
+                            ImageUtils.getImageMetadata("$outputDir/segmentation/mccellpose/TEST2_mask.ome.tif"),
                             CsvUtils.summarizeCsv("$outputDir/quantification/mcquant/mccellpose/TEST1.csv")
+                                .collectEntries(CsvUtils.checkRowCount(2100, 2150)),
+                            CsvUtils.summarizeCsv("$outputDir/quantification/mcquant/mccellpose/TEST2.csv")
                                 .collectEntries(CsvUtils.checkRowCount(2100, 2150)),
                             removeNextflowVersion("$outputDir/pipeline_info/nf_core_mcmicro_software_mqc_versions.yml"),
                         ).match()
                     },
                     { assert workflow.success }
+                )
+            }
+
+        },
+
+        // MACSima end to end: two ROIs with different panels, staged by macsima2mc.
+        // roi1 has 2 cycles (cycle 2 is a renamed copy of cycle 1, so its markers get the _2 suffix),
+        // roi2 has 1 cycle. Each ROI must be quantified with exactly its own markers, and backsub
+        // must remove the background (bg_*) channels.
+        test("macsima: two ROIs with different panels, backsub") {
+
+            when {
+                params {
+                    outdir = "$outputDir"
+                    input_macsima = "macsima"   // only checked for being set, the ROIs are passed as input[0]
+                    segmentation = "mccellpose"
+                    backsub = true
+                }
+                workflow {
+                    """
+                    def tiles = [
+                        'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                        'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-150.tif',
+                        'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_D-DAPI_EXP-50.tif',
+                        'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                        'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-150.tif',
+                        'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_D-DAPI_EXP-50.tif',
+                        'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                        'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-150.tif',
+                        'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_D-DAPI_EXP-50.tif',
+                        'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                        'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-150.tif',
+                        'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_D-DAPI_EXP-50.tif'
+                    ].collect { file(params.modules_testdata_base_path + 'imaging/staging/8_Cycle1/' + it, checkIfExists: true) }
+
+                    // ROI folders with one sub-folder per cycle: roi1 with 2 cycles, roi2 with 1 cycle
+                    [roi1: 2, roi2: 1].each { roi, n_cycles ->
+                        (1..n_cycles).each { cycle ->
+                            def cycle_dir = file("\${roi}/8_Cycle\${cycle}")
+                            cycle_dir.mkdirs()
+                            tiles.each { tile -> tile.copyTo(cycle_dir.resolve(tile.name.replace('CYC-001', "CYC-00\${cycle}"))) }
+                        }
+                    }
+
+                    input[0] = Channel.of(
+                        [ [id:"roi1"], file('roi1', checkIfExists: true, type: 'dir') ],
+                        [ [id:"roi2"], file('roi2', checkIfExists: true, type: 'dir') ],
+                    )
+                    input[1] = Channel.empty()
+                    input[2] = ''
+                    input[3] = ''
+                    input[4] = ''
+                    input[5] = '$outputDir'
+                    """
+                }
+            }
+
+            then {
+                def header = { id -> path("$outputDir/quantification/mcquant/mccellpose/${id}.csv").readLines()[0].split(',').collect { col -> col.replace('"', '') } }
+                assertAll (
+                    { assert workflow.success },
+                    { assert header('roi1').containsAll(['DAPI', 'Laminin', 'DAPI_2', 'Laminin_2']) },
+                    { assert header('roi2').containsAll(['DAPI', 'Laminin']) },
+                    { assert !header('roi2').any { col -> col in ['DAPI_2', 'Laminin_2'] } },
+                    { assert !(header('roi1') + header('roi2')).any { col -> col.startsWith('bg_') } }
                 )
             }
 

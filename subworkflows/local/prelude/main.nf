@@ -15,11 +15,12 @@ workflow PRELUDE {
                                     meta, xmlpath -> [meta, xmlpath]
                                     } | PRELUDE_SUMMARY_XML
 
+    // one markersheet summary per sample
     ch_output_markersheet = ( markersheet.map {
-                                    it ->
-                                    def f = file("$it".md5().toString() + ".json")
-                                    f.write(new groovy.json.JsonBuilder(it).toString())
-                                    return [["id": "markers"], f]
+                                    meta, rows ->
+                                    def f = file("${meta.id}_markersheet.json")
+                                    f.write(new groovy.json.JsonBuilder(rows).toString())
+                                    return [meta, f]
                                     } | PRELUDE_SUMMARY_MARKERSHEET ).output
 
     ch_output_samplesheet = ( samplesheet.map {
