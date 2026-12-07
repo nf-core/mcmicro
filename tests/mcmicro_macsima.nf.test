@@ -1,0 +1,77 @@
+
+nextflow_workflow {
+
+    name "Test Workflow NFCORE_MCMICRO"
+    script "workflows/mcmicro.nf"
+    workflow "MCMICRO"
+    //config "./mcmicro_macsima.config"
+
+    test("macsima: two ROIs with different panels, backsub") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+                input_macsima = "macsima"   // only checked for being set, the ROIs are passed as input[0]
+                segmentation = ""   // much faster on CPU than mccellpose, the tiles are only noise
+                backsub = true
+            }
+            workflow {
+                """
+                def tiles = [
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_D-DAPI_EXP-50.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_D-DAPI_EXP-50.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_D-DAPI_EXP-50.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_D-DAPI_EXP-50.tif'
+                ].collect { file(params.modules_testdata_base_path + 'imaging/staging/8_Cycle1/' + it, checkIfExists: true) }
+
+                // ROI folders with one sub-folder per cycle: roi1 with 2 cycles, roi2 with 1 cycle
+                [roi1: 2, roi2: 1].each { roi, n_cycles ->
+                    (1..n_cycles).each { cycle ->
+                        def cycle_dir = file("\${roi}/8_Cycle\${cycle}")
+                        cycle_dir.mkdirs()
+                        tiles.each { tile -> tile.copyTo(cycle_dir.resolve(tile.name.replace('CYC-001', "CYC-00\${cycle}"))) }
+                    }
+                }
+
+                input[0] = Channel.of(
+                    [ [id:"roi1"], file('roi1', checkIfExists: true, type: 'dir') ],
+                    [ [id:"roi2"], file('roi2', checkIfExists: true, type: 'dir') ],
+                )
+                input[1] = Channel.empty()
+                input[2] = ''
+                input[3] = ''
+                input[4] = ''
+                input[5] = '$outputDir'
+                """
+            }
+        }
+
+        then {
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            // stable_path: All files in ${params.outdir}/ with stable content
+            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assertAll(
+                { assert workflow.success},
+                { assert snapshot(
+                    // Number of successful tasks
+                    workflow.trace.succeeded().size(),
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we tests pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_mcmicro_software_mqc_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_name,
+                    // All files with stable contents
+                    stable_path
+                ).match() }
+            )
+        }
+    }
+}

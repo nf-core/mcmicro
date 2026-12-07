@@ -1,0 +1,174 @@
+{
+    "macsima: two ROIs with different panels, backsub": {
+        "content": [
+            36,
+            {
+                "ASHLAR": {
+                    "ashlar": "1.18.0"
+                },
+                "BACKSUB": {
+                    "backsub": "0.4.1"
+                },
+                "BFTOOLS_SHOWINF": {
+                    "showinf": "8.0.0"
+                },
+                "MCSTAGING_MACSIMA2MC": {
+                    "macsima2mc": "1.3.2"
+                },
+                "PRELUDE_MULTI_MATRIX_SUMMARY": {
+                    "summary_xml": "Python 3.12.3"
+                },
+                "PRELUDE_MULTI_SUMMARY": {
+                    "multi_summary": "Python 3.12.3"
+                },
+                "PRELUDE_SUMMARY_MARKERSHEET": {
+                    "summary_markersheet": "Python 3.12.3"
+                },
+                "PRELUDE_SUMMARY_SAMPLESHEET": {
+                    "summary_samplesheet": "Python 3.12.3"
+                },
+                "PRELUDE_SUMMARY_XML": {
+                    "summary_xml": "Python 3.12.3"
+                },
+                "Workflow": {
+                    "nf-core/mcmicro": "v2.0.0"
+                }
+            },
+            [
+                "backsub",
+                "backsub/roi1_backsub.csv",
+                "backsub/roi1_backsub.ome.tif",
+                "backsub/roi2_backsub.csv",
+                "backsub/roi2_backsub.ome.tif",
+                "bftools",
+                "bftools/roi1_1.xml",
+                "bftools/roi1_2.xml",
+                "bftools/roi1_3.xml",
+                "bftools/roi1_4.xml",
+                "bftools/roi2_1.xml",
+                "bftools/roi2_2.xml",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/llms-full.txt",
+                "multiqc/multiqc_data/multiqc.log",
+                "multiqc/multiqc_data/multiqc.parquet",
+                "multiqc/multiqc_data/multiqc_citations.txt",
+                "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_matrix_summary.txt",
+                "multiqc/multiqc_data/multiqc_software_versions.txt",
+                "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_plots",
+                "multiqc/multiqc_plots/pdf",
+                "multiqc/multiqc_plots/pdf/matrix_summary.pdf",
+                "multiqc/multiqc_plots/png",
+                "multiqc/multiqc_plots/png/matrix_summary.png",
+                "multiqc/multiqc_plots/svg",
+                "multiqc/multiqc_plots/svg/matrix_summary.svg",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/nf_core_mcmicro_software_mqc_versions.yml",
+                "prelude",
+                "prelude/matrix_summary_matrix_summary_mqc.tsv",
+                "prelude/multi_summary_errors.tsv",
+                "prelude/multi_summary_mqc.tsv",
+                "prelude/roi1_1_samplesheet_mqc.tsv",
+                "prelude/roi1_1_variables.tsv",
+                "prelude/roi1_1_xml_mqc.tsv",
+                "prelude/roi1_2_samplesheet_mqc.tsv",
+                "prelude/roi1_2_variables.tsv",
+                "prelude/roi1_2_xml_mqc.tsv",
+                "prelude/roi1_3_samplesheet_mqc.tsv",
+                "prelude/roi1_3_variables.tsv",
+                "prelude/roi1_3_xml_mqc.tsv",
+                "prelude/roi1_4_samplesheet_mqc.tsv",
+                "prelude/roi1_4_variables.tsv",
+                "prelude/roi1_4_xml_mqc.tsv",
+                "prelude/roi1_markersheet_mqc.tsv",
+                "prelude/roi2_1_samplesheet_mqc.tsv",
+                "prelude/roi2_1_variables.tsv",
+                "prelude/roi2_1_xml_mqc.tsv",
+                "prelude/roi2_2_samplesheet_mqc.tsv",
+                "prelude/roi2_2_variables.tsv",
+                "prelude/roi2_2_xml_mqc.tsv",
+                "prelude/roi2_markersheet_mqc.tsv",
+                "registration",
+                "registration/ashlar",
+                "registration/ashlar/roi1.ome.tif",
+                "registration/ashlar/roi2.ome.tif",
+                "staging",
+                "staging/macsima2mc",
+                "staging/macsima2mc/roi1_cycle_1",
+                "staging/macsima2mc/roi1_cycle_1/rack-01-well-C01-roi-001-exp-2",
+                "staging/macsima2mc/roi1_cycle_1/rack-01-well-C01-roi-001-exp-2/markers.csv",
+                "staging/macsima2mc/roi1_cycle_1/rack-01-well-C01-roi-001-exp-2/raw",
+                "staging/macsima2mc/roi1_cycle_1/rack-01-well-C01-roi-001-exp-2/raw/cycle-001-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                "staging/macsima2mc/roi1_cycle_1/rack-01-well-C01-roi-001-exp-2/raw/cycle-001-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                "staging/macsima2mc/roi1_cycle_2",
+                "staging/macsima2mc/roi1_cycle_2/rack-01-well-C01-roi-001-exp-2",
+                "staging/macsima2mc/roi1_cycle_2/rack-01-well-C01-roi-001-exp-2/markers.csv",
+                "staging/macsima2mc/roi1_cycle_2/rack-01-well-C01-roi-001-exp-2/raw",
+                "staging/macsima2mc/roi1_cycle_2/rack-01-well-C01-roi-001-exp-2/raw/cycle-002-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                "staging/macsima2mc/roi1_cycle_2/rack-01-well-C01-roi-001-exp-2/raw/cycle-002-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                "staging/macsima2mc/roi2_cycle_1",
+                "staging/macsima2mc/roi2_cycle_1/rack-01-well-C01-roi-001-exp-2",
+                "staging/macsima2mc/roi2_cycle_1/rack-01-well-C01-roi-001-exp-2/markers.csv",
+                "staging/macsima2mc/roi2_cycle_1/rack-01-well-C01-roi-001-exp-2/raw",
+                "staging/macsima2mc/roi2_cycle_1/rack-01-well-C01-roi-001-exp-2/raw/cycle-001-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff",
+                "staging/macsima2mc/roi2_cycle_1/rack-01-well-C01-roi-001-exp-2/raw/cycle-001-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff"
+            ],
+            [
+                "roi1_backsub.csv:md5,c1334ff29f50c815adc5b08fb859d0ef",
+                "roi1_backsub.ome.tif:md5,1cbb805413faad65aa464da95138041f",
+                "roi2_backsub.csv:md5,39ce889977974ad611035264c2417144",
+                "roi2_backsub.ome.tif:md5,08b50053c4cac173fd5fb6bc1e43a102",
+                "roi1_1.xml:md5,8bffd92ff07c69485757c211ccea4bcc",
+                "roi1_2.xml:md5,8bffd92ff07c69485757c211ccea4bcc",
+                "roi1_3.xml:md5,8bffd92ff07c69485757c211ccea4bcc",
+                "roi1_4.xml:md5,8bffd92ff07c69485757c211ccea4bcc",
+                "roi2_1.xml:md5,8bffd92ff07c69485757c211ccea4bcc",
+                "roi2_2.xml:md5,8bffd92ff07c69485757c211ccea4bcc",
+                "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
+                "multiqc_matrix_summary.txt:md5,0d859deb35dd1a5979561634f01bffdd",
+                "matrix_summary_matrix_summary_mqc.tsv:md5,6679ec1ed1a746959410280db1067e24",
+                "multi_summary_errors.tsv:md5,102f64442d0563bf71c7141990aaeab8",
+                "multi_summary_mqc.tsv:md5,0ac0426392008767227414f70a20fe90",
+                "roi1_1_samplesheet_mqc.tsv:md5,3db7a32dc9e58ee4adf73b83fc3899d6",
+                "roi1_1_variables.tsv:md5,ce1230d5e45d0615aa1f389af4016376",
+                "roi1_1_xml_mqc.tsv:md5,96e9f575d9e1d12056caa45da05a915a",
+                "roi1_2_samplesheet_mqc.tsv:md5,d5c20df880df04294a66f1bf7893e0b3",
+                "roi1_2_variables.tsv:md5,ce1230d5e45d0615aa1f389af4016376",
+                "roi1_2_xml_mqc.tsv:md5,96e9f575d9e1d12056caa45da05a915a",
+                "roi1_3_samplesheet_mqc.tsv:md5,04a65457c69f66c72790edb2f7cde988",
+                "roi1_3_variables.tsv:md5,ce1230d5e45d0615aa1f389af4016376",
+                "roi1_3_xml_mqc.tsv:md5,96e9f575d9e1d12056caa45da05a915a",
+                "roi1_4_samplesheet_mqc.tsv:md5,b049775b09ae3f050601d2ce893b74d1",
+                "roi1_4_variables.tsv:md5,ce1230d5e45d0615aa1f389af4016376",
+                "roi1_4_xml_mqc.tsv:md5,96e9f575d9e1d12056caa45da05a915a",
+                "roi1_markersheet_mqc.tsv:md5,ad818ea0c2835b43cee3cf8b9c14e208",
+                "roi2_1_samplesheet_mqc.tsv:md5,889d6152c1c72595130e7aa73ce8f7ef",
+                "roi2_1_variables.tsv:md5,ce1230d5e45d0615aa1f389af4016376",
+                "roi2_1_xml_mqc.tsv:md5,96e9f575d9e1d12056caa45da05a915a",
+                "roi2_2_samplesheet_mqc.tsv:md5,7bf7769684981c2b94f0c68fcf43e170",
+                "roi2_2_variables.tsv:md5,ce1230d5e45d0615aa1f389af4016376",
+                "roi2_2_xml_mqc.tsv:md5,96e9f575d9e1d12056caa45da05a915a",
+                "roi2_markersheet_mqc.tsv:md5,36ee07f7fb7c87c14ad3d3c745f041dc",
+                "roi1.ome.tif:md5,c6aeb40e04afb3c5b6e8b969f56dc0b5",
+                "roi2.ome.tif:md5,ccdb6cb7896f98ec862872868c668aea",
+                "markers.csv:md5,6c246498341bddeca560f42ee8eda30e",
+                "cycle-001-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff:md5,82f21f41f9d83357b9f0dac49e25bfb7",
+                "cycle-001-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff:md5,82f21f41f9d83357b9f0dac49e25bfb7",
+                "markers.csv:md5,9997a9ad9f1b2b42d1c922a2f97045dc",
+                "cycle-002-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff:md5,82f21f41f9d83357b9f0dac49e25bfb7",
+                "cycle-002-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff:md5,82f21f41f9d83357b9f0dac49e25bfb7",
+                "markers.csv:md5,6c246498341bddeca560f42ee8eda30e",
+                "cycle-001-src-B-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff:md5,82f21f41f9d83357b9f0dac49e25bfb7",
+                "cycle-001-src-S-rack-01-well-C01-roi-001-exp-2-markers-DAPI__Laminin-filters-DAPI__FITC.ome.tiff:md5,82f21f41f9d83357b9f0dac49e25bfb7"
+            ]
+        ],
+        "timestamp": "2026-12-07T15:32:03.29085698",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
