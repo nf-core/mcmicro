@@ -13,7 +13,7 @@ workflow UPDATE_FROM_OME {
     main:
 
     if (workflow.stubRun) {
-        return
+        exit()
     }
 
     def val_data = xml.dump(tag: "XMLpreOME").map{meta, x -> [meta, x]} | OMEVALIDATION
