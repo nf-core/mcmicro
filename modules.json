@@ -56,6 +56,11 @@
                         "git_sha": "21e4662ae927fdbc5fc04eec9bde38b0689d4954",
                         "installed_by": ["modules"]
                     },
+                    "mcstaging/macsima2mc": {
+                        "branch": "master",
+                        "git_sha": "37e5ede71ff722aae28e9f3aabdbd58f0217f073",
+                        "installed_by": ["modules"]
+                    },
                     "multiqc": {
                         "branch": "master",
                         "git_sha": "008f9d3e61209bf995edac3ba531f54e269e1215",

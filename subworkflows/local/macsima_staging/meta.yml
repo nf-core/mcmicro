@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "macsima_staging"
+description: |
+  Stage MACSima data for MCMICRO. Every cycle folder of a ROI is converted with macsima2mc,
+  the resulting images are collected per ROI in cycle order (ready for ASHLAR) and the
+  per-cycle markers.csv files are merged into one markersheet with a single header.
+keywords:
+  - macsima
+  - staging
+  - imaging
+  - mcmicro
+  - ome-tif
+components:
+  - mcstaging/macsima2mc
+input:
+  - ch_rois:
+      type: directory
+      description: |
+        Channel containing one ROI folder per sample. The ROI folder contains one
+        sub-folder per cycle whose name matches `*Cycle*` (e.g. `8_Cycle1`, `X_Cycle_2`).
+        Structure: [ val(meta), path(roi_dir) ]
+output:
+  - images:
+      type: file
+      description: |
+        Channel containing the staged ome.tif images of all cycles of a ROI, ordered by cycle
+        number (background before signal within a cycle). Matches the images input of ASHLAR.
+        Structure: [ val(meta), [ path(ome.tif) ] ]
+      pattern: "*.ome.tif*"
+  - markersheet:
+      type: file
+      description: |
+        Channel containing the merged markersheet of all cycles of a ROI, in the same order as
+        the images, with a single header and channel_number renumbered from 1 to N.
+        Structure: [ val(meta), path(markers.csv) ]
+      pattern: "*_markers.csv"
+authors:
+  - "@CaroAMN"
+maintainers:
+  - "@CaroAMN"

@@ -19,20 +19,23 @@ nextflow_workflow {
             workflow {
                 """
                  input[0] = Channel.of([
+                            [id:"TEST1"],
                             [
-                                channel_number:1,
-                                cycle_number:1,
-                                marker_name:'DNA_6',
-                                filter:null,
-                                excitation_wavelength:null,
-                                emission_wavelength:null,
-                                exposure:null,
-                                background:null,
-                                remove:null,
-                                exposure_time:null,
-                                exposure_time_unit:null
-                            ],],
-                        )
+                                [
+                                    channel_number:1,
+                                    cycle_number:1,
+                                    marker_name:'DNA_6',
+                                    filter:null,
+                                    excitation_wavelength:null,
+                                    emission_wavelength:null,
+                                    exposure:null,
+                                    background:null,
+                                    remove:null,
+                                    exposure_time:null,
+                                    exposure_time_unit:null
+                                ],
+                            ],
+                        ],)
                  input[1] = Channel.of(
                         [
                             [id:"TEST1", cycle_number:1, channel_count:4],
@@ -58,20 +61,23 @@ nextflow_workflow {
             workflow {
                 """
                  input[0] = Channel.of([
+                            [id:"TEST1"],
                             [
-                                channel_number:1,
-                                cycle_number:1,
-                                marker_name:'DNA_6',
-                                filter:null,
-                                excitation_wavelength:null,
-                                emission_wavelength:null,
-                                exposure:null,
-                                background:null,
-                                remove:null,
-                                exposure_time:null,
-                                exposure_time_unit:null
-                            ],],
-                        )
+                                [
+                                    channel_number:1,
+                                    cycle_number:1,
+                                    marker_name:'DNA_6',
+                                    filter:null,
+                                    excitation_wavelength:null,
+                                    emission_wavelength:null,
+                                    exposure:null,
+                                    background:null,
+                                    remove:null,
+                                    exposure_time:null,
+                                    exposure_time_unit:null
+                                ],
+                            ],
+                        ],)
                  input[1] = Channel.of(
                         [
                             [id:"TEST1", cycle_number:1, channel_count:4],

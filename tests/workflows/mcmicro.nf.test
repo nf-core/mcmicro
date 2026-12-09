@@ -21,13 +21,14 @@ nextflow_workflow {
                         [],
                     ],
                 )
+                def markers = [
+                    [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
+                    [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
+                    [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
+                    [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
+                ]
                 input[1] = Channel.of(
-                    [
-                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
-                        [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
-                        [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
-                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
-                    ],
+                    [ [id:"TEST1"], markers ],
                 )
                 input[2] = ''
                 input[3] = ''
@@ -64,13 +65,14 @@ nextflow_workflow {
                         [],
                     ],
                 )
+                def markers = [
+                    [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
+                    [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
+                    [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
+                    [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
+                ]
                 input[1] = Channel.of(
-                    [
-                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
-                        [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
-                        [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
-                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
-                    ],
+                    [ [id:"TEST1"], markers ],
                 )
                 input[2] = ''
                 input[3] = ''
@@ -110,17 +112,18 @@ nextflow_workflow {
                         [],
                     ],
                 )
+                def markers = [
+                    [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
+                    [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
+                    [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
+                    [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
+                    [channel_number: 5, cycle_number: 2, marker_name: 'DNA 11'],
+                    [channel_number: 6, cycle_number: 2, marker_name: 'Na/K ATPase1'],
+                    [channel_number: 7, cycle_number: 2, marker_name: 'CD31'],
+                    [channel_number: 8, cycle_number: 2, marker_name: 'CD45RO1'],
+                ]
                 input[1] = Channel.of(
-                    [
-                        [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
-                        [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
-                        [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
-                        [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
-                        [channel_number: 5, cycle_number: 2, marker_name: 'DNA 11'],
-                        [channel_number: 6, cycle_number: 2, marker_name: 'Na/K ATPase1'],
-                        [channel_number: 7, cycle_number: 2, marker_name: 'CD31'],
-                        [channel_number: 8, cycle_number: 2, marker_name: 'CD45RO1'],
-                    ],
+                    [ [id:"TEST1"], markers ],
                 )
                 input[2] = ''
                 input[3] = ''

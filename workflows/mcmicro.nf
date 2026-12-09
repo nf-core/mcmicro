@@ -21,6 +21,9 @@ include { SCIMAP_MCMICRO         } from '../modules/nf-core/scimap/mcmicro/main'
 include { MCQUANT                } from '../modules/nf-core/mcquant/main'
 include { BFTOOLS_SHOWINF        } from '../modules/nf-core/bftools/showinf/main'
 include { PRELUDE                } from '../subworkflows/local/prelude/main'
+include { MACSIMA_STAGING        } from '../subworkflows/local/macsima_staging/main'
+include { macsimaMarkersheetToList } from '../subworkflows/local/utils_nfcore_mcmicro_pipeline'
+include { validateInputMarkersheet } from '../subworkflows/local/utils_nfcore_mcmicro_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -31,8 +34,8 @@ include { PRELUDE                } from '../subworkflows/local/prelude/main'
 workflow MCMICRO {
 
     take:
-    ch_samplesheet // channel: samplesheet read in from --input_cycle or --input_sample
-    ch_markersheet // channel: markersheet read in from --marker_sheet
+    ch_samplesheet // channel: samplesheet read in from --input_cycle, --input_sample or --input_macsima
+    ch_markersheet // channel: [ meta(id), [ rows ] ] one markersheet per sample (empty for --input_macsima, built after staging)
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -43,6 +46,31 @@ workflow MCMICRO {
     def ch_multiqc_files = channel.empty()
     ch_versions = channel.empty()
     ch_multiqc_files = channel.empty()
+
+    //
+    // SUBWORKFLOW: MACSima staging. Turns each ROI folder into the same channels --input_cycle produces:
+    // one samplesheet row per staged image and one markersheet per ROI.
+    //
+    if (params.input_macsima) {
+        MACSIMA_STAGING ( ch_samplesheet )
+
+        // One row per staged image (B and S scan of every MACSima cycle): [ meta + cycle_number, image, dfp, ffp ].
+        // cycle_number is the image position in ASHLAR order, the first image is the registration reference.
+        ch_samplesheet = MACSIMA_STAGING.out.images
+            .flatMap { meta, images ->
+                images.withIndex(1).collect { image, i -> [ meta + [cycle_number: i], image, [], [] ] }
+            }
+            .dump(tag: 'ch_samplesheet (macsima staged)')
+
+        // One markersheet per ROI: [ meta(id), [ rows ] ], marker rows mapped to the image positions above
+        // and checked by the same validation as --marker_sheet.
+        ch_markersheet = MACSIMA_STAGING.out.images
+            .join(MACSIMA_STAGING.out.markersheet)
+            .map { meta, images, markersheet ->
+                [ meta.subMap('id'), validateInputMarkersheet(macsimaMarkersheetToList(images, markersheet)) ]
+            }
+            .dump(tag: 'ch_markersheet (macsima staged)')
+    }
 
     ch_samplesheet.map{meta, image_tiles, dfp, ffp -> [meta, image_tiles]} | BFTOOLS_SHOWINF
     ch_versions = ch_versions.mix(BFTOOLS_SHOWINF.out.versions)
@@ -103,15 +131,22 @@ workflow MCMICRO {
 
     // Run Background Correction
     if (params.backsub) {
+        // One markers_backsub.csv per sample, built from that sample's markersheet rows: [ id, csv ].
+        // collectFile drops the meta, so the id travels in the file name and is recovered from it.
         ch_backsub_markers = ch_markersheet
-            .map { ['channel_number,cycle_number,marker_name,exposure,background,remove',
-                it.collect{ it.channel_number + "," + it.cycle_number + "," + it.marker_name + "," + it.exposure + "," + it.background + "," + it.remove}] }
-            .flatten()
-            .map { it.replaceAll('(?<=,|^)null(?=,|$)', '') }
-            .collectFile(name: 'markers_backsub.csv', sort: false, newLine: true)
+            .map { meta, rows ->
+                def lines = ['channel_number,cycle_number,marker_name,exposure,background,remove'] +
+                    rows.collect{ row -> row.channel_number + "," + row.cycle_number + "," + row.marker_name + "," + row.exposure + "," + row.background + "," + row.remove }
+                [ "${meta.id}_markers_backsub.csv", lines.collect{ line -> line.replaceAll('(?<=,|^)null(?=,|$)', '') }.join('\n') + '\n' ]
+            }
+            .collectFile()
+            .map { markers -> [ markers.name - '_markers_backsub.csv', markers ] }
 
+        // Pair every registered image with the markers file of its own sample
         ASHLAR.out.tif
-            .combine(ch_backsub_markers)
+            .map { meta, image -> [ meta.id, meta, image ] }
+            .combine(ch_backsub_markers, by: 0)
+            .map { _id, meta, image, marker -> [ meta, image, marker ] }
             .dump(tag: 'BACKSUB IN')
             .multiMap{ meta, image, marker ->
                 image: [meta, image]
@@ -130,7 +165,8 @@ workflow MCMICRO {
         COREOGRAPH(post_registration)
         COREOGRAPH.out.cores
             .transpose()
-            .map { meta, img -> [meta + [id: meta.id + '_' + img.fileName.toString().tokenize('.')[0]], img]}
+            // sample_id keeps the original sample id, used to find the sample's markersheet for MCQUANT
+            .map { meta, img -> [meta + [id: meta.id + '_' + img.fileName.toString().tokenize('.')[0], sample_id: meta.id], img]}
             .set { ch_segmentation_input }
     } else {
         ch_segmentation_input = post_registration
@@ -174,22 +210,26 @@ workflow MCMICRO {
 
     // Run Quantification
 
-    // Generate markers.csv for mcquant with just the marker_name column, and
-    // omitting rows removed by backsub.
-    ch_mcquant_markers = channel.of('marker_name')
-        .concat(
-            ch_markersheet
-                .flatten()
-                .filter{ row -> !(params.backsub && row.remove) }
-                .map{ row -> '"' + row.marker_name + '"' }
-        )
+    // One markers.csv per sample for mcquant: [ id, csv ] with just the marker_name column,
+    // omitting the rows removed by backsub so the names match the channels of the final image.
+    ch_mcquant_markers = ch_markersheet
+        .map { meta, rows ->
+            def marker_names = rows
+                .findAll{ row -> !(params.backsub && row.remove) }
+                .collect{ row -> '"' + row.marker_name + '"' }
+            [ "${meta.id}_mcquant_markers.csv", (['marker_name'] + marker_names).join('\n') + '\n' ]
+        }
+        .collectFile()
+        .map { markers -> [ markers.name - '_mcquant_markers.csv', markers ] }
         .dump(tag: "MARKERS")
-        .collectFile(name: 'markers.csv', sort: false, newLine: true)
 
     ch_segmentation_input
         .cross(ch_masks) { it[0]['id'] }
         .map{ t_ashlar, t_mask -> [t_mask[0], t_ashlar[1], t_mask[1]] }
-        .combine(ch_mcquant_markers)
+        // TMA cores carry the original sample id in meta.sample_id
+        .map{ meta, image, mask -> [meta.sample_id ?: meta.id, meta, image, mask] }
+        .combine(ch_mcquant_markers, by: 0)
+        .map{ _id, meta, image, mask, marker -> [meta, image, mask, marker] }
         .dump(tag: 'MCQUANT IN')
         .multiMap{ meta, image, mask, marker ->
             image: [meta, image]

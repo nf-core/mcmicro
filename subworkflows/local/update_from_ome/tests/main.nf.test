@@ -28,10 +28,13 @@ nextflow_workflow {
                     )
                     input[1] = Channel.of(
                         [
-                            [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
-                            [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
-                            [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
-                            [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
+                            [id:"TEST1"],
+                            [
+                                [channel_number: 1, cycle_number: 1, marker_name: 'DNA 1'],
+                                [channel_number: 2, cycle_number: 1, marker_name: 'Na/K ATPase'],
+                                [channel_number: 3, cycle_number: 1, marker_name: 'CD3'],
+                                [channel_number: 4, cycle_number: 1, marker_name: 'CD45RO'],
+                            ],
                         ],
                     )
                     input[2] = BFTOOLS_SHOWINF.out.xml
@@ -45,6 +48,59 @@ nextflow_workflow {
                 )
             }
 
+        },
+
+        // Two samples with their own panels: TEST1 has 1 cycle (4 channels), TEST2 has 2 cycles (8 channels)
+        // with different marker names on the same channel/cycle positions as TEST1.
+        // Every sample must keep exactly its own markers, with channel numbers continuing across its cycles.
+        test("Should keep a separate markersheet per sample") {
+            setup {
+                run("BFTOOLS_SHOWINF") {
+                    script "modules/nf-core/bftools/showinf/main.nf"
+                    process {
+                        """
+                        input[0] = Channel.of(
+                            [[id: "TEST1", cycle_number:1], file(params.modules_testdata_base_path + "/imaging/ome-tiff/cycif-tonsil-cycle1.ome.tif")],
+                            [[id: "TEST2", cycle_number:1], file(params.modules_testdata_base_path + "/imaging/ome-tiff/cycif-tonsil-cycle2.ome.tif")],
+                            [[id: "TEST2", cycle_number:2], file(params.modules_testdata_base_path + "/imaging/ome-tiff/cycif-tonsil-cycle3.ome.tif")],
+                        )
+                        """
+                    }
+                }
+            }
+            when {
+                workflow {
+                    """
+                    input[0] = Channel.of(
+                        [[id:"TEST1", cycle_number:1], file(params.modules_testdata_base_path + "/imaging/ome-tiff/cycif-tonsil-cycle1.ome.tif"), [], []],
+                        [[id:"TEST2", cycle_number:1], file(params.modules_testdata_base_path + "/imaging/ome-tiff/cycif-tonsil-cycle2.ome.tif"), [], []],
+                        [[id:"TEST2", cycle_number:2], file(params.modules_testdata_base_path + "/imaging/ome-tiff/cycif-tonsil-cycle3.ome.tif"), [], []],
+                    )
+                    input[1] = Channel.of(
+                        [
+                            [id:"TEST1"],
+                            (1..4).collect { i -> [channel_number: i, cycle_number: 1, marker_name: "A\${i}"] },
+                        ],
+                        [
+                            [id:"TEST2"],
+                            (1..8).collect { i -> [channel_number: i, cycle_number: (i - 1).intdiv(4) + 1, marker_name: "B\${i}"] },
+                        ],
+                    )
+                    input[2] = BFTOOLS_SHOWINF.out.xml
+                    """
+                }
+            }
+            then {
+                def markers = workflow.out.markersheet.collectEntries { meta, rows -> [ meta.id, rows ] }
+                assertAll(
+                    { assert workflow.success },
+                    { assert markers.keySet() == ['TEST1', 'TEST2'] as Set },
+                    { assert markers.TEST1*.marker_name == (1..4).collect { i -> "A${i}" } },
+                    { assert markers.TEST2*.marker_name == (1..8).collect { i -> "B${i}" } },
+                    { assert markers.TEST2*.channel_number == (1..8).toList() },
+                    { assert markers.TEST2*.cycle_number == [1, 1, 1, 1, 2, 2, 2, 2] }
+                )
+            }
         },
 
     ]

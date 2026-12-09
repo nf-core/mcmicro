@@ -1,0 +1,99 @@
+nextflow_workflow {
+
+    name "Test Subworkflow MACSIMA_STAGING"
+    script "../main.nf"
+    workflow "MACSIMA_STAGING"
+    config "./nextflow.config"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "subworkflows/macsima_staging"
+    tag "mcstaging"
+    tag "mcstaging/macsima2mc"
+
+    test("macsima_staging - roi with two cycles") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                def input_files = [
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-001_D-DAPI_EXP-50.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-001_ST-B_R-01_W-C01_ROI-001_F-002_D-DAPI_EXP-50.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-001_D-DAPI_EXP-50.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-1200.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_A-Laminin_C-_D-FITC_EXP-150.tif',
+                    'CYC-001_SCN-002_ST-S_R-01_W-C01_ROI-001_F-002_D-DAPI_EXP-50.tif'
+                ].collect { file(params.modules_testdata_base_path + 'imaging/staging/8_Cycle1/' + it, checkIfExists: true) }
+
+                // Creates a ROI folder with two cycles; cycle 2 is a copy of cycle 1 renamed to CYC-002
+                def cycle1 = file('roi/8_Cycle1')
+                def cycle2 = file('roi/8_Cycle2')
+                cycle1.mkdirs()
+                cycle2.mkdirs()
+                input_files.each {
+                    it.copyTo(cycle1)
+                    it.copyTo(cycle2.resolve(it.name.replace('CYC-001', 'CYC-002')))
+                }
+
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file('roi', checkIfExists: true, type: 'dir')
+                ])
+                """
+            }
+        }
+
+        then {
+            def markers = path(workflow.out.markersheet[0][1]).readLines()
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.images[0][1].size() == 4 },
+                { assert workflow.out.images[0][1].collect { file(it).name.substring(0, 9) } == ['cycle-001', 'cycle-001', 'cycle-002', 'cycle-002'] },
+                { assert markers.count { it.startsWith('channel_number') } == 1 },
+                { assert markers.drop(1).collect { it.split(',')[0] as Integer } == (1..markers.size() - 1).toList() },
+                { assert snapshot(
+                    workflow.out.images.collect { meta, images -> [ meta, images.collect { file(it).name } ] },
+                    workflow.out.markersheet
+                ).match() }
+            )
+        }
+    }
+
+    test("macsima_staging - roi with two cycles - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def cycle1 = file('roi/8_Cycle1')
+                def cycle2 = file('roi/8_Cycle2')
+                cycle1.mkdirs()
+                cycle2.mkdirs()
+
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file('roi', checkIfExists: true, type: 'dir')
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.images[0][1].size() == 2 },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

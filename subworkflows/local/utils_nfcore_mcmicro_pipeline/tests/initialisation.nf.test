@@ -14,12 +14,60 @@ nextflow_workflow {
                 }
                 workflow {
                     """
-                    input = [false, false, false, [], '$outputDir', params.input_cycle, [], params.marker_sheet, false, false, false]
+                    input = [false, false, false, [], '$outputDir', params.input_cycle, [], [], params.marker_sheet, false, false, false]
                     """
                 }
             }
             then {
-                assert workflow.success
+                assertAll(
+                    { assert workflow.success },
+                    // --marker_sheet is emitted once per sample: [ meta(id), [ rows ] ]
+                    { assert workflow.out.markersheet.size() == 1 },
+                    { assert workflow.out.markersheet[0][0] == [id: 'TEST1'] },
+                    { assert workflow.out.markersheet[0][1]*.marker_name == ['DNA_6', 'ELA NE', 'CD57', 'CD45'] }
+                )
+            }
+
+        },
+
+        // --input_sample: one row per sample with an image directory, expanded to one row per image.
+        // The images are only listed here (not read), so empty files are enough.
+        test("Should expand --input_sample and emit one markersheet per sample") {
+            when {
+                params {
+                    def samplesheet = new File("$outputDir/input_sample.csv")
+                    samplesheet.parentFile.mkdirs()
+                    samplesheet.text = "sample,image_directory\n" + ['TEST1', 'TEST2'].collect { id ->
+                        def dir = new File("$outputDir/images/${id}")
+                        dir.mkdirs()
+                        ['cycle1.ome.tif', 'cycle2.ome.tif'].each { name -> new File(dir, name).text = '' }
+                        "${id},${dir}"
+                    }.join('\n') + '\n'
+
+                    def markersheet = new File("$outputDir/markers.csv")
+                    markersheet.text = "channel_number,cycle_number,marker_name\n1,1,DNA_1\n2,1,CD3\n3,2,DNA_2\n4,2,CD45\n"
+
+                    input_cycle  = null
+                    input_sample = samplesheet.toString()
+                    marker_sheet = markersheet.toString()
+                }
+                workflow {
+                    """
+                    input = [false, false, false, [], '$outputDir', [], params.input_sample, [], params.marker_sheet, false, false, false]
+                    """
+                }
+            }
+            then {
+                def cycles  = workflow.out.samplesheet.groupBy { row -> row[0].id }.collectEntries { id, rows -> [ id, rows*.getAt(0)*.cycle_number.sort() ] }
+                def markers = workflow.out.markersheet.collectEntries { meta, rows -> [ meta.id, rows*.marker_name ] }
+                assertAll(
+                    { assert workflow.success },
+                    { assert cycles == [TEST1: [1, 2], TEST2: [1, 2]] },
+                    { assert markers == [
+                        TEST1: ['DNA_1', 'CD3', 'DNA_2', 'CD45'],
+                        TEST2: ['DNA_1', 'CD3', 'DNA_2', 'CD45'],
+                    ] }
+                )
             }
 
         },

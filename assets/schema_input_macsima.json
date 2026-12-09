@@ -1,0 +1,26 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/nf-core/mcmicro/master/assets/schema_input_macsima.json",
+    "title": "nf-core/mcmicro pipeline - params.input_macsima schema",
+    "description": "Schema for the file provided with params.input_macsima",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "sample": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "sample name must be provided and cannot contain spaces",
+                "meta": "id"
+            },
+            "raw_images_ROI": {
+                "type": "string",
+                "format": "directory-path",
+                "exists": true,
+                "pattern": "^\\S+$",
+                "errorMessage": "Path to the parent folder of the raw MACSima tiles must be provided and cannot contain spaces"
+            }
+        },
+        "required": ["sample", "raw_images_ROI"]
+    }
+}

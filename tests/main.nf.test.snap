@@ -75,11 +75,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:24:07.727334167",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:24:07.727334167"
+        }
     },
     "cycle: basicpy illumination correction": {
         "content": [
@@ -187,20 +187,33 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:16:45.119627968",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:16:45.119627968"
+        }
     },
     "cycle: no illumination correction, backsub": {
         "content": [
             "TEST1.ome.tif:md5,fd414b610e189f3e805c8e99f4e78c09",
+            "TEST2.ome.tif:md5,8615100afdf8e3e24174a6d82ecaea2c",
             {
                 "format": "OME-TIFF",
                 "type": "uint16",
                 "sizeX": 591,
                 "sizeY": 470,
+                "sizeZ": 1,
+                "sizeC": 7,
+                "sizeT": 1,
+                "physicalSizeX": 0.65,
+                "physicalSizeY": 0.65,
+                "physicalSizeZ": null
+            },
+            {
+                "format": "OME-TIFF",
+                "type": "uint16",
+                "sizeX": 591,
+                "sizeY": 468,
                 "sizeZ": 1,
                 "sizeC": 7,
                 "sizeT": 1,
@@ -219,6 +232,40 @@
                 "physicalSizeX": null,
                 "physicalSizeY": null,
                 "physicalSizeZ": null
+            },
+            {
+                "format": "OME-TIFF",
+                "type": "uint32",
+                "sizeX": 591,
+                "sizeY": 468,
+                "sizeZ": 1,
+                "sizeC": 1,
+                "sizeT": 1,
+                "physicalSizeX": null,
+                "physicalSizeY": null,
+                "physicalSizeZ": null
+            },
+            {
+                "headers": [
+                    "CellID",
+                    "DNA 1",
+                    "Na/K ATPase",
+                    "CD3",
+                    "CD45RO",
+                    "Antigen Ki67",
+                    "Pan-cytokeratin",
+                    "Aortic smooth muscle actin",
+                    "X_centroid",
+                    "Y_centroid",
+                    "Area",
+                    "MajorAxisLength",
+                    "MinorAxisLength",
+                    "Eccentricity",
+                    "Solidity",
+                    "Extent",
+                    "Orientation"
+                ],
+                "rowCount": "Is between 2100 and 2150"
             },
             {
                 "headers": [
@@ -279,18 +326,16 @@
                 }
             }
         ],
+        "timestamp": "2026-12-08T15:23:52.74716213",
         "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:48:38.252979023"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     },
     "cycle: multiple file ashlar input with multiple samples no correction, multiple segmentation": {
         "content": [
             "cycif-tonsil.ome.tif:md5,fd414b610e189f3e805c8e99f4e78c09",
             "cycif-tonsil2.ome.tif:md5,8615100afdf8e3e24174a6d82ecaea2c",
-            "cycif-tonsil_mask.tif:md5,3103759bd55b9deeb8c8a0dade798d9a",
-            "cycif-tonsil2_mask.tif:md5,0799cd6935febaeb9e17f8a4173fe89a",
             "cycif-tonsil_mask.tif:md5,d00841c96b28338f34748fa9af422f2b",
             "cycif-tonsil2_mask.tif:md5,c7570f17e8e05208cc3f507cb7c13615",
             {
@@ -316,52 +361,6 @@
                 "physicalSizeX": null,
                 "physicalSizeY": null,
                 "physicalSizeZ": null
-            },
-            {
-                "headers": [
-                    "CellID",
-                    "DNA_6",
-                    "ELANE",
-                    "CD57",
-                    "CD45",
-                    "DNA_7",
-                    "ELANE7",
-                    "CD577",
-                    "CD457",
-                    "X_centroid",
-                    "Y_centroid",
-                    "Area",
-                    "MajorAxisLength",
-                    "MinorAxisLength",
-                    "Eccentricity",
-                    "Solidity",
-                    "Extent",
-                    "Orientation"
-                ],
-                "rowCount": 2111
-            },
-            {
-                "headers": [
-                    "CellID",
-                    "DNA_6",
-                    "ELANE",
-                    "CD57",
-                    "CD45",
-                    "DNA_7",
-                    "ELANE7",
-                    "CD577",
-                    "CD457",
-                    "X_centroid",
-                    "Y_centroid",
-                    "Area",
-                    "MajorAxisLength",
-                    "MinorAxisLength",
-                    "Eccentricity",
-                    "Solidity",
-                    "Extent",
-                    "Orientation"
-                ],
-                "rowCount": 2082
             },
             "cycif-tonsil.csv:rounded:md5,caf85194a268b27087f598a1ef432dec",
             "cycif-tonsil2.csv:rounded:md5,8872bfc032718d36835c26c82e30fbca",
@@ -421,9 +420,6 @@
                 "CELLPOSE": {
                     "cellpose": "3.0.1"
                 },
-                "DEEPCELL_MESMER": {
-                    "deepcell_mesmer": "0.4.1"
-                },
                 "MCCELLPOSE": {
                     "mccellpose": "1.0.3",
                     "cellpose": "4.0.8"
@@ -451,11 +447,11 @@
                 }
             }
         ],
+        "timestamp": "2026-12-09T12:54:24.406116415",
         "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:34:16.637121705"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     },
     "cycle: no illumination correction, cellpose segmentation": {
         "content": [
@@ -495,11 +491,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:43:45.764586343",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:43:45.764586343"
+        }
     },
     "cycle: no illumination correction": {
         "content": [
@@ -569,11 +565,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:12:59.358033137",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:12:59.358033137"
+        }
     },
     "cycle: multiple file ashlar input with basicpy correction": {
         "content": [
@@ -737,11 +733,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:38:09.531552068",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:38:09.531552068"
+        }
     },
     "cycle: multiple file ashlar input with multiple samples and basicpy correction": {
         "content": [
@@ -972,11 +968,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:43:23.079455581",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:43:23.079455581"
+        }
     },
     "cycle: manual illumination correction": {
         "content": [
@@ -1046,11 +1042,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:20:28.299894438",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:20:28.299894438"
+        }
     },
     "cycle: multiple file ashlar input with multiple samples no correction": {
         "content": [
@@ -1160,11 +1156,11 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:29:10.493444234",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:29:10.493444234"
+        }
     },
     "cycle: no illumination correction, coreograph": {
         "content": [
@@ -1230,10 +1226,10 @@
                 }
             }
         ],
+        "timestamp": "2026-03-11T16:44:51.275962857",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-03-11T16:44:51.275962857"
+        }
     }
 }
